@@ -885,9 +885,9 @@ class Thread {
     // Delete channel
     const channel = bot.getChannel(this.channel_id);
     if (channel) {
-      if (this.is_private && (channel.parentID == config.categoryAutomation.newThread || channel.parentID == config.communityThreadCategoryId)) {
+      if (this.is_private && (channel.parentID == config.categoryAutomation.newThread || channel.parentID == config.communityCategoryId)) {
         this.makePublic();
-      } else if (! this.is_private && (channel.parentID != config.categoryAutomation.newThread && channel.parentID != config.communityThreadCategoryId)) {
+      } else if (! this.is_private && (channel.parentID != config.categoryAutomation.newThread && channel.parentID != config.communityCategoryId)) {
         this.makePrivate();
       }
       console.log(`Deleting channel ${this.channel_id}`);
